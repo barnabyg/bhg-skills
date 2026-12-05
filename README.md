@@ -33,8 +33,11 @@ for discovery locations and symlink support.
 
 | Skill | Purpose |
 | --- | --- |
+| [push](skills/push/SKILL.md) | Push a branch, open or reuse a PR, merge after checks pass, and clean up. |
 | [setup-project-hygiene](skills/setup-project-hygiene/SKILL.md) | Install and verify a project-specific hygiene cycle after five completed implementation tickets. |
 | [project-hygiene](skills/project-hygiene/SKILL.md) | Audit documentation, tests, and agent onboarding, then file actionable GitHub backlog issues. |
+
+The push skill expects the separate `pr` skill and your global `AGENTS.md` verification and cleanup guidance.
 
 In a project chat, ask:
 
