@@ -29,10 +29,30 @@ Codex detects skill changes automatically. Restart Codex if they do not appear.
 See the [official skill documentation](https://learn.chatgpt.com/docs/build-skills)
 for discovery locations and symlink support.
 
+On Windows, run this in PowerShell from the checkout after cloning or pulling.
+It links missing skills and leaves existing installations alone. Compare any
+existing copies before replacing them. Keep only one installation per skill
+across `~/.codex/skills` and `~/.agents/skills`.
+
+```powershell
+$target = New-Item -ItemType Directory -Force -Path "$HOME/.agents/skills"
+foreach ($skill in Get-ChildItem ./skills -Directory) {
+    $link = Join-Path $target.FullName $skill.Name
+    if (!(Test-Path $link) -and !(Test-Path "$HOME/.codex/skills/$($skill.Name)")) {
+        New-Item -ItemType Junction -Path $link -Target $skill.FullName
+    }
+}
+```
+
 ## Available skills
 
 | Skill | Purpose |
 | --- | --- |
+| [batch](skills/batch/SKILL.md) | Coordinate multiple tickets and integrate parallel work. |
+| [implement-ticket](skills/implement-ticket/SKILL.md) | Implement a ticket or specification. |
+| [minimax-i2va](skills/minimax-i2va/SKILL.md) | Write first-frame video prompts. |
+| [minimax-ref2va](skills/minimax-ref2va/SKILL.md) | Write reference-based video prompts. |
+| [minimax-t2va](skills/minimax-t2va/SKILL.md) | Write text-to-video prompts. |
 | [push](skills/push/SKILL.md) | Push a branch, open or reuse a PR, merge after checks pass, and clean up. |
 | [setup-project-hygiene](skills/setup-project-hygiene/SKILL.md) | Install and verify a project-specific hygiene cycle after five completed implementation tickets. |
 | [project-hygiene](skills/project-hygiene/SKILL.md) | Audit documentation, tests, and agent onboarding, then file actionable GitHub backlog issues. |
