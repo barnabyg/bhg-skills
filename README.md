@@ -74,6 +74,8 @@ Use $project-hygiene to audit this project and add evidence-backed hygiene issue
 Installing these skills makes the workflows available. It does not enable a
 project's automatic audits; run the setup skill in each project for that.
 
+See the [shared hygiene runner guide](skills/project-hygiene/runner/README.md) for both agents, project registration and recovery.
+
 ## Maintain
 
 Edit the skill files in this checkout, then commit and push here. To update another

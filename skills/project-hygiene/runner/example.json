@@ -1,0 +1,39 @@
+{
+  "concurrency_scope": "one machine, all worktrees sharing the Git common directory",
+  "eligibility": {
+    "closed_reason": "completed",
+    "excluded_labels": [
+      "project-hygiene",
+      "hygiene",
+      "control",
+      "duplicate",
+      "invalid",
+      "wontfix",
+      "cancelled",
+      "wayfinder:map",
+      "wayfinder:research",
+      "wayfinder:prototype",
+      "wayfinder:grilling"
+    ],
+    "excluded_title_pattern": "(?:project[ -]hygiene|hygiene (?:audit|cycle|setup))",
+    "implementation_labels": [
+      "ready-for-agent"
+    ],
+    "require_merged_pr": false
+  },
+  "enabled": false,
+  "host": "github.com",
+  "issue_labels": [
+    "hygiene"
+  ],
+  "limits": {
+    "new_issue_cap": 3,
+    "seconds": 1200
+  },
+  "reports": "<git-common-dir>/project-hygiene/runs/<run-id>/report.md",
+  "repository": "owner/repo",
+  "state_backend": "Git common directory, atomic JSON, kernel lock held throughout each run",
+  "test_commands": {},
+  "threshold": 5,
+  "version": 1
+}

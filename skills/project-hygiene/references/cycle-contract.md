@@ -4,7 +4,7 @@ Read this when installing the cycle or running a configured audit. These are sha
 
 ## Defaults and configuration
 
-Use `.codex/hygiene.json` for versioned project configuration. The installer selects the implementation and records concrete commands/locations; it must not leave placeholder runner commands in an enabled installation.
+Use `.hygiene/config.json` for versioned project configuration. The installer selects the implementation and records concrete commands/locations; it must not leave placeholder runner commands in an enabled installation.
 
 Defaults:
 
