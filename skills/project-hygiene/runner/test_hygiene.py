@@ -449,6 +449,7 @@ def test_runner_isolates_snapshot_and_cleans_only_empty_worktrees(
             (root / ".audit-cache").write_text("diagnostic evidence", encoding="utf-8")
         return result()
 
+    monkeypatch.setattr(hygiene, "check_evidence", lambda *_: {"checks": []})
     monkeypatch.setattr(hygiene, "prepare_bundle", bundle)
     monkeypatch.setattr(hygiene, "agent", fake_agent)
     assert hygiene.isolated_audit(cycle, run, directory, []) == result()
@@ -528,3 +529,25 @@ def test_registration_is_local_and_shared_by_worktrees(tmp_path, monkeypatch):
     ):
         with hygiene.exclusive(hygiene.context(other).directory):
             pytest.fail("both worktrees acquired the lock")
+
+
+def test_ci_evidence_is_scoped_and_optional(monkeypatch):
+    github = hygiene.GitHub(REPO, "owner/repo")
+    monkeypatch.setattr(
+        github,
+        "api",
+        lambda _: {
+            "total_count": 103,
+            "check_runs": [
+                {"head_sha": "old", "name": "wrong"},
+                {"head_sha": "target", "name": "tests", "conclusion": "failure"},
+            ],
+        },
+    )
+    evidence = hygiene.check_evidence(github, "target")
+    assert evidence["truncated"]
+    assert [item["conclusion"] for item in evidence["checks"]] == ["failure"]
+    monkeypatch.setattr(
+        github, "api", lambda _: (_ for _ in ()).throw(PermissionError("denied"))
+    )
+    assert "unavailable" in hygiene.check_evidence(github, "target")

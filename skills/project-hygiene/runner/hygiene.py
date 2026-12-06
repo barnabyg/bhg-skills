@@ -618,6 +618,41 @@ def staged_uv(checkout: Path, directory: Path) -> Generator[None]:
                         target_dir.parent.rmdir()
 
 
+def check_evidence(github: GitHub, commit: str) -> Json:
+    """Optional exact-commit evidence. Missing checks never imply a passing suite."""
+    try:
+        response = github.api(f"/commits/{commit}/check-runs?per_page=100")
+        runs = response["check_runs"]
+        return {
+            "commit": commit,
+            "truncated": response["total_count"] > len(runs),
+            "checks": [
+                {
+                    key: item.get(key)
+                    for key in (
+                        "name",
+                        "status",
+                        "conclusion",
+                        "started_at",
+                        "completed_at",
+                        "html_url",
+                    )
+                }
+                for item in runs
+                if item["head_sha"] == commit
+            ],
+        }
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        RuntimeError,
+        subprocess.SubprocessError,
+    ) as error:
+        return {"commit": commit, "unavailable": str(error)}
+
+
 def isolated_audit(
     cycle: Cycle, run: Json, directory: Path, issues: list[Json]
 ) -> Json:
@@ -632,6 +667,10 @@ def isolated_audit(
         {**run, "last_success": cycle.load()["last_success"]},
     )
     write_json(directory / "issues.json", issues)
+    write_json(
+        directory / "checks.json",
+        check_evidence(GitHub(cycle.root, cycle.config["repository"]), run["commit"]),
+    )
     recovered = cycle.directory / "recovered.md"
     if recovered.is_file() and (cycle.load().get("last_success") or {}).get("legacy"):
         shutil.copyfile(recovered, directory / "recovered.md")

@@ -41,3 +41,5 @@ For a legacy Node installation map numeric database IDs to GitHub node IDs and r
 ## Verification
 
 Install requirements-dev.txt into a Python 3.12 development environment and run `pwsh -File ./verify.ps1` here. This checks formatting, lint, static types and boundary tests. The runner uses the standard library and runs from source with no package build. Live credentials and hook trust require a local preflight. To smoke-test, open each agent in a below-threshold checkout and confirm dispatch.log records the same pending count without new issues.
+
+Each attempt collects up to 100 GitHub checks for the exact commit. Missing access is reported as unavailable. To supply additional evidence after a blocked attempt, put measured commands, results and limitations in measurements.txt in that run directory. The worker distinguishes these from tests it executed itself.
