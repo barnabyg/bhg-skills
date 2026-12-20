@@ -50,6 +50,7 @@ foreach ($skill in Get-ChildItem ./skills -Directory) {
 | --- | --- |
 | [batch](skills/batch/SKILL.md) | Coordinate multiple tickets and integrate parallel work. |
 | [implement-ticket](skills/implement-ticket/SKILL.md) | Implement a ticket or specification. |
+| [lessons-learned](skills/lessons-learned/SKILL.md) | Review session lessons or maintain guidance, with approval before edits. |
 | [minimax-i2va](skills/minimax-i2va/SKILL.md) | Write first-frame video prompts. |
 | [minimax-ref2va](skills/minimax-ref2va/SKILL.md) | Write reference-based video prompts. |
 | [minimax-t2va](skills/minimax-t2va/SKILL.md) | Write text-to-video prompts. |
