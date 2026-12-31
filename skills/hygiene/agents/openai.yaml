@@ -1,0 +1,7 @@
+interface:
+  display_name: "Hygiene"
+  short_description: "Review docs, tests and code discoverability"
+  default_prompt: "Use $hygiene to review this project and report the highest-impact findings."
+
+policy:
+  allow_implicit_invocation: false

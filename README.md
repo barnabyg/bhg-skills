@@ -1,6 +1,6 @@
 # BHG Skills
 
-Barnaby Golden's personal Codex skills. This repository holds the source files;
+Barnaby Golden's personal agent skills. This repository holds the source files;
 local installations link directly to them, so edits and Git updates take effect
 without copying files again.
 
@@ -54,27 +54,40 @@ foreach ($skill in Get-ChildItem ./skills -Directory) {
 | [minimax-ref2va](skills/minimax-ref2va/SKILL.md) | Write reference-based video prompts. |
 | [minimax-t2va](skills/minimax-t2va/SKILL.md) | Write text-to-video prompts. |
 | [push](skills/push/SKILL.md) | Push a branch, open or reuse a PR, merge after checks pass, and clean up. |
-| [setup-project-hygiene](skills/setup-project-hygiene/SKILL.md) | Install and verify a project-specific hygiene cycle after five completed implementation tickets. |
-| [project-hygiene](skills/project-hygiene/SKILL.md) | Audit documentation, tests, and agent onboarding, then file actionable GitHub backlog issues. |
+| [hygiene](skills/hygiene/SKILL.md) | Manually review documentation, tests and code discoverability in Codex or Claude Code. |
 
 The push skill expects the separate `pr` skill and your global `AGENTS.md` verification and cleanup guidance.
 
-In a project chat, ask:
+## Manual hygiene check
 
-```text
-Use $setup-project-hygiene to set up the hygiene cycle for this project.
+In a project chat, run `$hygiene` in Codex or `/hygiene` in Claude Code.
+Both review the current checkout and report up to three findings in chat by
+default. No per-project setup is needed. You can narrow the review or explicitly
+request GitHub issues, for example `/hygiene focus on the import tests` or
+`$hygiene review this project and file confirmed findings on GitHub`.
+
+For Claude Code, install the shared skill in `~/.agents/skills` as above, then
+link the [manual Claude command](claude/hygiene/SKILL.md) from this checkout.
+It passes your request to the same instructions and disables automatic invocation.
+On Windows, run the following in PowerShell 7.
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/.claude/skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME/.claude/skills/hygiene" -Target (Resolve-Path ./claude/hygiene).Path
 ```
 
-For a manual audit:
+On macOS or Linux, create `~/.claude/skills` if needed and symlink
+`~/.claude/skills/hygiene` to this checkout's `claude/hygiene` directory.
 
-```text
-Use $project-hygiene to audit this project and add evidence-backed hygiene issues to GitHub.
-```
+### Upgrading from automatic audits
 
-Installing these skills makes the workflows available. It does not enable a
-project's automatic audits; run the setup skill in each project for that.
-
-See the [shared hygiene runner guide](skills/project-hygiene/runner/README.md) for both agents, project registration and recovery.
+Back up settings and remove only the SessionStart entries that call
+`project-hygiene/runner/hygiene.py hook` in `~/.codex/hooks.json` and
+`~/.claude/settings.json`. Remove the old `project-hygiene` and
+`setup-project-hygiene` links from both agents. Move any old Claude compatibility
+aliases named `hygiene` and `hygiene-setup` aside before linking the new command.
+Keep historical reports and checkpoints. The manual review ignores old cycle
+configuration. Restart both agents to refresh their hooks and skills.
 
 ## Maintain
 
@@ -83,8 +96,7 @@ machine, run `git pull --ff-only` in its checkout. After adding a skill folder u
 `skills/`, rerun the installer. Keep this checkout in place while its links are
 installed; if you move it, remove its old links and run the installer again.
 
-Keep both hygiene skills installed together: setup uses the audit skill's shared
-cycle contract. Each new skill needs its own `skills/<name>/SKILL.md`.
+Each new skill needs its own `skills/<name>/SKILL.md`.
 
 To uninstall, remove only this repository's symlinks from the discovery directory.
 The source files remain in this checkout.
